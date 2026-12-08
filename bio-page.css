@@ -101,3 +101,5 @@
   .bp-desk-qr b{font-size:15px}.bp-desk-qr span{font-size:12.5px;line-height:1.4;color:#5b5550}
 }
 @media (min-width:760px) and (max-width:980px){.bp-desk-qr{display:none}}
+
+.bp-prolock{position:relative;outline:2px dashed #ff4f12;outline-offset:3px;border-radius:var(--bp-r,16px)}.bp-prolock::before{content:attr(data-l);position:absolute;z-index:3;top:-11px;left:12px;background:#ff4f12;color:#fff;font:800 10px/1 Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:6px;pointer-events:none}.bp-prolock>*{opacity:.72}

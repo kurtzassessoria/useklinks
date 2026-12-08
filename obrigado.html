@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KLINKS · Pagamento recebido</title><meta name="robots" content="noindex">
+<title>KLINKS Pro · Pagamento recebido</title><meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,12 +20,13 @@ small{display:block;margin-top:22px;color:#8a8a8a;font-size:13px}
 <div class="c">
 <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
 <h1>Pagamento recebido!</h1>
-<p id="sub">Bem-vindo ao KLINKS. Agora escolha como quer criar sua página:</p>
+<p id="sub">Bem-vindo ao KLINKS Pro. O Pro é liberado sozinho na sua conta, em poucos instantes:</p>
 <div class="opts">
-<a class="o hi" id="self" href="#" target="_blank" rel="noopener"><div><b>Eu mesmo monto</b><span>Receba seu código de acesso no WhatsApp e crie a página em 2 minutos.</span></div><i>→</i></a>
+<a class="o hi" id="self" href="/entrar"><div><b>Já tenho página no KLINKS</b><span>Entre na sua conta. O Pro já aparece liberado, com o mesmo e-mail que você usou no pagamento.</span></div><i>→</i></a>
+<a class="o" id="novo" href="/cadastro"><div><b>Ainda não tenho página</b><span>Crie sua página agora (2 minutos) com o mesmo e-mail do pagamento. O Pro já vem ativado.</span></div><i>→</i></a>
 <a class="o" id="kurtz" href="#" target="_blank" rel="noopener"><div><b>Quero que a Kurtz monte</b><span>Marcou a montagem (R$ 9,90) no pagamento? Mande suas fotos e receba a página pronta em até 24h.</span></div><i>→</i></a>
 </div>
-<small>Já recebeu o código? <a href="/cadastro">Criar minha página</a></small>
+<small>Não liberou em alguns minutos? <a id="ajuda" href="#" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></small>
 </div>
 <script src="supabase-config.js"></script>
 <script>
@@ -33,10 +34,9 @@ var q = new URLSearchParams(location.search), plano = (q.get('plano') || '').toL
 var N = { mensal: 'Mensal', trimestral: 'Trimestral', anual: 'Anual' }[plano];
 var WA = String(window.KLINKS_SALES_WHATSAPP || '').replace(/\D/g, '');
 var w = function (t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
-if (N) document.getElementById('sub').textContent = 'Plano ' + N + ' ativado. Agora escolha como quer criar sua página:';
-var base = 'Oi! Acabei de assinar o KLINKS' + (N ? ' (plano ' + N + ')' : '') + '.';
-document.getElementById('self').href = w(base + ' Pode me mandar meu código de acesso? Nome do restaurante: ');
+if (N) document.getElementById('sub').textContent = 'Plano Pro ' + N + ' confirmado. Ele é liberado sozinho na sua conta, em poucos instantes:';
+var base = 'Oi! Acabei de assinar o KLINKS Pro' + (N ? ' (plano ' + N + ')' : '') + '.';
+document.getElementById('ajuda').href = w(base + ' O Pro ainda não liberou na minha conta. E-mail usado no pagamento: ___ · Endereço da página: useklinks.com/___');
 document.getElementById('kurtz').href = w(base + ' Marquei a montagem Kurtz (R$ 9,90) no pagamento. E-mail usado na compra: ___ · Nome do restaurante: ___');
-document.getElementById('self').href = w(base + ' Pode me mandar meu código de acesso? E-mail usado na compra: ___ · Nome do restaurante: ___');
 </script>
 </body></html>

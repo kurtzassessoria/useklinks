@@ -11,7 +11,7 @@
 <style>html,body{margin:0;min-height:100%}body{background:#111}a{color:inherit}a:hover{opacity:.9}#root{min-height:100vh}</style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon-180.png"></head>
+</head>
 <body>
 <div id="root"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -23,7 +23,7 @@
 <script>function NotFound({
   slug
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     style: {
       minHeight: '100vh',
       display: 'grid',
@@ -34,11 +34,11 @@
       fontFamily: 'Manrope,sans-serif',
       textAlign: 'center'
     }
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: 360
     }
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       width: 56,
       height: 56,
@@ -46,24 +46,24 @@
       margin: '0 auto 18px',
       background: 'url(kurtz-icon.png) center/cover'
     }
-  }), React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontSize: 22,
       margin: '0 0 8px'
     }
-  }, slug ? 'Página não encontrada' : 'KLINKS'), React.createElement("p", {
+  }, slug ? 'Página não encontrada' : 'KLINKS'), /*#__PURE__*/React.createElement("p", {
     style: {
       color: '#9b9893',
       fontSize: 14,
       lineHeight: 1.5,
       margin: '0 0 20px'
     }
-  }, slug ? React.createElement(React.Fragment, null, "Ainda n\xE3o existe uma p\xE1gina em ", React.createElement("b", {
+  }, slug ? /*#__PURE__*/React.createElement(React.Fragment, null, "Ainda n\xE3o existe uma p\xE1gina em ", /*#__PURE__*/React.createElement("b", {
     style: {
       color: '#f4f2ef'
     }
-  }, window.KlinksBackend.prettyUrl(slug)), ".") : 'A página do seu restaurante em 2 minutos.'), React.createElement("a", {
-    href: "studio.html?cadastro=1",
+  }, window.KlinksBackend.prettyUrl(slug)), ".") : 'A página do seu restaurante em 2 minutos.'), /*#__PURE__*/React.createElement("a", {
+    href: /(^|\.)useklinks\.com$/i.test(location.hostname) ? '/cadastro' : 'studio.html',
     style: {
       display: 'inline-flex',
       height: 46,
@@ -75,7 +75,7 @@
       fontWeight: 700,
       textDecoration: 'none'
     }
-  }, "Criar minha p\xE1gina")));
+  }, "Criar minha p\xE1gina gr\xE1tis")));
 }
 (async () => {
   const B = window.KlinksBackend,
@@ -91,7 +91,7 @@
   }
   if (!row) {
     document.title = 'KLINKS';
-    root.render(React.createElement(NotFound, {
+    root.render(/*#__PURE__*/React.createElement(NotFound, {
       slug: slug
     }));
     return;
@@ -100,7 +100,7 @@
     ...K.DEFAULT,
     ...(K.migrateLegacy(row.config) || {}),
     slug: row.slug,
-    plan: 'pro'
+    plan: K.effPlan(row)
   };
   window.__klinksSlug = row.slug;
   window.__klinksPublic = true;
@@ -117,7 +117,7 @@
     d.content = cfg.seo.description;
     document.head.appendChild(d);
   }
-  if (cfg.pixel) {
+  if (cfg.pixel && cfg.plan === 'pro') {
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
       n = f.fbq = function () {
@@ -141,25 +141,25 @@
     label: 'Visita'
   });
   const url = B.shareUrl(row.slug);
-  root.render(React.createElement("div", {
+  root.render(/*#__PURE__*/React.createElement("div", {
     className: "bp-desk"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "bp-desk-bg",
     style: cfg.profile.cover ? {
       backgroundImage: 'url(' + cfg.profile.cover + ')'
     } : {
       background: t.bg
     }
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "bp-desk-phone"
-  }, React.createElement(BioPage, {
+  }, /*#__PURE__*/React.createElement(BioPage, {
     cfg: cfg
-  })), React.createElement("aside", {
+  })), /*#__PURE__*/React.createElement("aside", {
     className: "bp-desk-qr"
-  }, React.createElement("img", {
+  }, /*#__PURE__*/React.createElement("img", {
     alt: "QR Code",
     src: 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(url + (url.includes('?') ? '&' : '?') + 'src=qr')
-  }), React.createElement("b", null, "Abra no celular"), React.createElement("span", null, "Aponte a c\xE2mera para pedir pelo celular."))));
+  }), /*#__PURE__*/React.createElement("b", null, "Abra no celular"), /*#__PURE__*/React.createElement("span", null, "Aponte a c\xE2mera para pedir pelo celular."))));
 })();</script>
 </body>
 </html>

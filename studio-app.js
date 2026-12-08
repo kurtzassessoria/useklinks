@@ -1,3 +1,5 @@
+
+/* KLINKS Studio · app (sessão, publicação, layout) */
 const RAIL = [['page', 'Minha página'], ['offers', 'Ofertas'], ['style', 'Aparência'], ['data', 'Dados'], ['share', 'Compartilhar']];
 const RAIL_ICONS = {
   page: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
@@ -5,11 +7,12 @@ const RAIL_ICONS = {
   style: 'M12 3.5s6.5 7 6.5 11.2a6.5 6.5 0 1 1-13 0C5.5 10.5 12 3.5 12 3.5z',
   data: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   share: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+  plan: 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z',
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'
 };
 const RailIcon = ({
   id
-}) => React.createElement("svg", {
+}) => /*#__PURE__*/React.createElement("svg", {
   width: "22",
   height: "22",
   viewBox: "0 0 24 24",
@@ -18,7 +21,7 @@ const RailIcon = ({
   strokeWidth: "1.8",
   strokeLinecap: "round",
   strokeLinejoin: "round"
-}, React.createElement("path", {
+}, /*#__PURE__*/React.createElement("path", {
   d: RAIL_ICONS[id]
 }));
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -50,7 +53,7 @@ function Studio() {
   useUiTheme();
   const [phase, setPhase] = React.useState('boot');
   const [user, setUser] = React.useState(null);
-  const [rest, setRest] = React.useState(null);
+  const [rest, setRest] = React.useState(null); // {slug, plan}
   const [cfg, setCfg] = React.useState(null);
   const [pub, setPub] = React.useState(null);
   const [bootErr, setBootErr] = React.useState('');
@@ -64,7 +67,8 @@ function Studio() {
     delete live.plan;
     setRest({
       slug: r.slug,
-      plan: 'pro',
+      plan: K.effPlan(r),
+      until: r.plan_until || null,
       admin: !!admin,
       ownerEmail: r.owner_email,
       claimed: r.claimed
@@ -126,59 +130,60 @@ function Studio() {
     setCfg(null);
     setPhase('auth');
   };
-  if (phase === 'boot') return React.createElement("div", {
+  if (phase === 'boot') return /*#__PURE__*/React.createElement("div", {
     className: "st-login"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "st-lead"
   }, "Carregando\u2026"));
-  if (phase === 'error') return React.createElement("div", {
+  if (phase === 'error') return /*#__PURE__*/React.createElement("div", {
     className: "st-login"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "st-card",
     style: {
       maxWidth: 420
     }
-  }, React.createElement("h1", {
+  }, /*#__PURE__*/React.createElement("h1", {
     className: "st-h1",
     style: {
       fontSize: 20
     }
-  }, "N\xE3o conseguimos conectar"), React.createElement("p", {
+  }, "N\xE3o conseguimos conectar"), /*#__PURE__*/React.createElement("p", {
     className: "st-lead"
-  }, bootErr), React.createElement("button", {
+  }, bootErr), /*#__PURE__*/React.createElement("button", {
     className: "st-btn pri",
     onClick: boot
   }, "Tentar de novo")));
   if (phase === 'auth') {
     const p = location.pathname + location.search;
-    return React.createElement(AuthScreen, {
+    return /*#__PURE__*/React.createElement(AuthScreen, {
       initial: /primeiro/.test(p) ? 'first' : /entrar|login/.test(p) ? 'login' : 'signup',
       onAuthed: boot
     });
   }
-  if (phase === 'newpw') return React.createElement(NewPasswordScreen, {
+  if (phase === 'newpw') return /*#__PURE__*/React.createElement(NewPasswordScreen, {
     onDone: () => {
       history.replaceState(null, '', '/');
       boot();
     }
   });
-  if (phase === 'admin') return React.createElement(AdminHome, {
+  if (phase === 'admin') return /*#__PURE__*/React.createElement(AdminHome, {
     user: user,
     onOpen: openClient,
     onSignOut: signOut
   });
-  if (phase === 'create') return React.createElement(CreatePage, {
+  if (phase === 'create') return /*#__PURE__*/React.createElement(CreatePage, {
     user: user,
     onCreated: boot,
     onSignOut: signOut
   });
-  return React.createElement(Editor, {
+  return /*#__PURE__*/React.createElement(Editor, {
     B: B,
     K: K,
     user: user,
     setUser: setUser,
     isAdmin: isAdmin,
     onAdminHome: () => setPhase('admin'),
+    reload: boot,
     rest: rest,
     setRest: setRest,
     cfg: cfg,
@@ -195,6 +200,7 @@ function Editor({
   setUser,
   isAdmin,
   onAdminHome,
+  reload,
   rest,
   setRest,
   cfg,
@@ -235,18 +241,33 @@ function Editor({
     window.addEventListener('beforeunload', h);
     return () => window.removeEventListener('beforeunload', h);
   }, [cfg, pub]);
-  const plan = 'pro',
-    limits = K.PLAN_LIMITS.pro;
+  const plan = rest.plan,
+    pro = plan === 'pro',
+    limits = K.PLAN_LIMITS[plan];
   const full = {
     ...cfg,
     plan
   };
+  const daysLeft = pro && rest.until ? Math.ceil((Date.parse(rest.until) - Date.now()) / 864e5) : null;
   const s = {
     cfg: full,
     nav,
     mode: B.mode,
     plan,
+    pro,
     limits,
+    until: rest.until,
+    reload,
+    daysLeft,
+    admin: rest.admin,
+    upgrade: feat => {
+      setNav({
+        panel: 'plan',
+        feat: feat || null
+      });
+      if (mainRef.current) mainRef.current.scrollTop = 0;
+      setPvOpen(false);
+    },
     toast: setToast,
     user,
     setUser,
@@ -276,9 +297,17 @@ function Editor({
       if (type === 'offer') {
         const act = cfg.blocks.filter(b => b.type === 'offer' && b.on && K.offerState(b).active).length;
         if (act >= limits.offers) {
+          if (!pro) {
+            s.upgrade('offers');
+            return null;
+          }
           setToast('Limite de ofertas ativas atingido.');
           return null;
         }
+      }
+      if (type === 'link' && !pro && cfg.blocks.filter(b => b.type === 'link' && b.on).length >= limits.links) {
+        s.upgrade('ads');
+        return null;
       }
       const b = K.newBlock(type, preset);
       setCfg(c => {
@@ -358,7 +387,8 @@ function Editor({
     try {
       await (rest.admin ? B.engine.adminSave(rest.slug, cfg) : B.engine.saveConfig(rest.slug, cfg));
       setPub(JSON.stringify(cfg));
-      setToast('Publicado! Sua página já está atualizada.');
+      const hid = pro ? 0 : K.hiddenOnFree(cfg).length;
+      setToast(hid ? 'Publicado! ' + hid + (hid === 1 ? ' item Pro ficou' : ' itens Pro ficaram') + ' de fora da página.' : 'Publicado! Sua página já está atualizada.');
     } catch (e) {
       setToast('Não foi possível publicar: ' + e.message);
     }
@@ -367,47 +397,49 @@ function Editor({
   const t = K.resolveTheme(full);
   const sub = nav.sub;
   let panel;
-  if (nav.panel === 'page' && sub?.kind === 'profile') panel = React.createElement(ProfileEditor, {
+  if (nav.panel === 'page' && sub?.kind === 'profile') panel = /*#__PURE__*/React.createElement(ProfileEditor, {
     s: s
-  });else if (nav.panel === 'page' && sub?.kind === 'social') panel = React.createElement(SocialEditor, {
+  });else if (nav.panel === 'page' && sub?.kind === 'social') panel = /*#__PURE__*/React.createElement(SocialEditor, {
     s: s
-  });else if (nav.panel === 'page' && sub?.kind === 'add-link') panel = React.createElement(AddLinkPicker, {
+  });else if (nav.panel === 'page' && sub?.kind === 'add-link') panel = /*#__PURE__*/React.createElement(AddLinkPicker, {
     s: s
-  });else if (nav.panel === 'page' && sub?.kind === 'block') panel = React.createElement(BlockEditor, {
+  });else if (nav.panel === 'page' && sub?.kind === 'block') panel = /*#__PURE__*/React.createElement(BlockEditor, {
     s: s,
     id: sub.id
-  });else if (nav.panel === 'offers') panel = React.createElement(OffersPanel, {
+  });else if (nav.panel === 'offers') panel = /*#__PURE__*/React.createElement(OffersPanel, {
     s: s
-  });else if (nav.panel === 'style') panel = React.createElement(StylePanel, {
+  });else if (nav.panel === 'style') panel = /*#__PURE__*/React.createElement(StylePanel, {
     s: s
-  });else if (nav.panel === 'data') panel = React.createElement(DataPanel, {
+  });else if (nav.panel === 'data') panel = /*#__PURE__*/React.createElement(DataPanel, {
     s: s
-  });else if (nav.panel === 'share') panel = React.createElement(SharePanel, {
+  });else if (nav.panel === 'share') panel = /*#__PURE__*/React.createElement(SharePanel, {
     s: s
-  });else if (nav.panel === 'settings') panel = React.createElement(SettingsPanel, {
+  });else if (nav.panel === 'plan') panel = /*#__PURE__*/React.createElement(PlanPanel, {
     s: s
-  });else if (nav.panel === 'account') panel = React.createElement(AccountPanel, {
+  });else if (nav.panel === 'settings') panel = /*#__PURE__*/React.createElement(SettingsPanel, {
     s: s
-  });else panel = React.createElement(PagePanel, {
+  });else if (nav.panel === 'account') panel = /*#__PURE__*/React.createElement(AccountPanel, {
+    s: s
+  });else panel = /*#__PURE__*/React.createElement(PagePanel, {
     s: s
   });
   const stepsLeft = K.steps(full).filter(x => !x.done).length;
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "st",
     "data-screen-label": nav.panel
-  }, React.createElement("nav", {
+  }, /*#__PURE__*/React.createElement("nav", {
     className: "st-rail"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "st-brand img",
     title: "Assessoria Kurtz"
-  }), isAdmin ? React.createElement("button", {
+  }), isAdmin ? /*#__PURE__*/React.createElement("button", {
     className: "st-rb",
     onClick: () => {
       if (JSON.stringify(cfg) !== pub && !confirm('Há alterações não publicadas. Voltar mesmo assim? (o rascunho fica salvo neste navegador)')) return;
       onAdminHome();
     },
     "aria-label": "Clientes"
-  }, React.createElement("svg", {
+  }, /*#__PURE__*/React.createElement("svg", {
     width: "22",
     height: "22",
     viewBox: "0 0 24 24",
@@ -416,34 +448,46 @@ function Editor({
     strokeWidth: "1.8",
     strokeLinecap: "round",
     strokeLinejoin: "round"
-  }, React.createElement("path", {
+  }, /*#__PURE__*/React.createElement("path", {
     d: "M3 10.5L12 4l9 6.5M5 9v11h14V9M10 20v-6h4v6"
-  })), React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("span", {
     className: "tip"
-  }, "Todos os clientes (ADM)")) : null, RAIL.map(([id, label]) => React.createElement("button", {
+  }, "Todos os clientes (ADM)")) : null, RAIL.map(([id, label]) => /*#__PURE__*/React.createElement("button", {
     key: id,
     className: 'st-rb' + (nav.panel === id ? ' on' : ''),
     onClick: () => s.go({
       panel: id
     }),
     "aria-label": label
-  }, React.createElement(RailIcon, {
+  }, /*#__PURE__*/React.createElement(RailIcon, {
     id: id
-  }), React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("span", {
     className: "tip"
-  }, label), id === 'page' && stepsLeft && !cfg.meta?.onboardingHidden ? React.createElement("span", {
+  }, label), id === 'page' && stepsLeft && !cfg.meta?.onboardingHidden ? /*#__PURE__*/React.createElement("span", {
     className: "badge"
-  }) : null)), React.createElement("div", {
+  }) : null)), /*#__PURE__*/React.createElement("div", {
     className: "st-sp"
-  }), React.createElement(UiToggle, {
+  }), /*#__PURE__*/React.createElement("button", {
+    className: 'st-rb plan' + (pro ? ' pro' : '') + (nav.panel === 'plan' ? ' on' : ''),
+    onClick: () => s.go({
+      panel: 'plan'
+    }),
+    "aria-label": "Plano"
+  }, /*#__PURE__*/React.createElement(RailIcon, {
+    id: "plan"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "tip"
+  }, pro ? 'Meu plano · Pro' : 'Assinar o Pro'), !pro ? /*#__PURE__*/React.createElement("span", {
+    className: "badge"
+  }) : null), /*#__PURE__*/React.createElement(UiToggle, {
     rail: true
-  }), React.createElement("button", {
+  }), /*#__PURE__*/React.createElement("button", {
     className: 'st-rb' + (nav.panel === 'account' ? ' on' : ''),
     onClick: () => s.go({
       panel: 'account'
     }),
     "aria-label": "Minha conta"
-  }, React.createElement("svg", {
+  }, /*#__PURE__*/React.createElement("svg", {
     width: "22",
     height: "22",
     viewBox: "0 0 24 24",
@@ -451,57 +495,67 @@ function Editor({
     stroke: "currentColor",
     strokeWidth: "2",
     strokeLinecap: "round"
-  }, React.createElement("circle", {
+  }, /*#__PURE__*/React.createElement("circle", {
     cx: "12",
     cy: "8",
     r: "4"
-  }), React.createElement("path", {
+  }), /*#__PURE__*/React.createElement("path", {
     d: "M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"
-  })), React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("span", {
     className: "tip"
-  }, "Minha conta")), React.createElement("button", {
+  }, "Minha conta")), /*#__PURE__*/React.createElement("button", {
     className: 'st-rb' + (nav.panel === 'settings' ? ' on' : ''),
     onClick: () => s.go({
       panel: 'settings'
     }),
     "aria-label": "Configura\xE7\xF5es"
-  }, React.createElement(RailIcon, {
+  }, /*#__PURE__*/React.createElement(RailIcon, {
     id: "settings"
-  }), React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("span", {
     className: "tip"
-  }, "Configura\xE7\xF5es"))), React.createElement("main", {
+  }, "Configura\xE7\xF5es"))), /*#__PURE__*/React.createElement("main", {
     className: "st-main",
     ref: mainRef
-  }, rest.admin ? React.createElement("div", {
+  }, !pro && !rest.admin && nav.panel !== 'plan' ? /*#__PURE__*/React.createElement("div", {
+    className: "st-free-bar"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, "Plano Gr\xE1tis"), /*#__PURE__*/React.createElement("span", null, "Libere cupom por WhatsApp, ofertas programadas e dados completos por R$ 19,90/m\xEAs.")), /*#__PURE__*/React.createElement("button", {
+    className: "st-btn sm pri",
+    onClick: () => s.upgrade()
+  }, "Ver o Pro")) : null, daysLeft != null && daysLeft <= 7 && !rest.admin && nav.panel !== 'plan' ? /*#__PURE__*/React.createElement("div", {
+    className: "st-free-bar warn"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, daysLeft <= 0 ? 'Seu Pro venceu hoje' : 'Seu Pro vence em ' + daysLeft + (daysLeft === 1 ? ' dia' : ' dias')), /*#__PURE__*/React.createElement("span", null, "Renove para manter cupom, ofertas programadas e dados completos na sua p\xE1gina.")), /*#__PURE__*/React.createElement("button", {
+    className: "st-btn sm pri",
+    onClick: () => s.upgrade()
+  }, "Renovar")) : null, rest.admin ? /*#__PURE__*/React.createElement("div", {
     className: "st-adm-bar"
-  }, React.createElement("b", null, "ADM"), " Editando ", React.createElement("b", null, full.profile?.name || rest.slug), " \xB7 ", rest.claimed ? 'conta do dono ativa' : rest.ownerEmail ? 'aguardando primeiro acesso de ' + rest.ownerEmail : 'sem e-mail do dono') : null, B.mode === 'local' ? React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("b", null, "ADM"), " ", pro ? 'Pro' : 'Grátis', " \xB7 Editando ", /*#__PURE__*/React.createElement("b", null, full.profile?.name || rest.slug), " \xB7 ", rest.claimed ? 'conta do dono ativa' : rest.ownerEmail ? 'aguardando primeiro acesso de ' + rest.ownerEmail : 'sem e-mail do dono') : null, B.mode === 'local' ? /*#__PURE__*/React.createElement("div", {
     className: "st-demo-bar top"
-  }, "Modo demonstra\xE7\xE3o \u2014 tudo fica salvo s\xF3 neste navegador. Em useklinks.com usa o banco de dados real.") : null, panel), React.createElement("section", {
+  }, "Modo demonstra\xE7\xE3o \u2014 tudo fica salvo s\xF3 neste navegador. Em useklinks.com usa o banco de dados real.") : null, panel), /*#__PURE__*/React.createElement("section", {
     className: 'st-pv' + (pvOpen ? ' open' : '')
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "st-glow",
     style: {
       background: `radial-gradient(60% 50% at 50% 30%, ${t.accent}55, transparent 70%)`
     }
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "st-pvbar"
-  }, pvOpen ? React.createElement("button", {
+  }, pvOpen ? /*#__PURE__*/React.createElement("button", {
     className: "st-btn sm",
     onClick: () => setPvOpen(false)
-  }, "Fechar") : null, React.createElement("div", {
+  }, "Fechar") : null, /*#__PURE__*/React.createElement("div", {
     className: "st-url",
     title: s.shareUrl
-  }, dirty ? React.createElement("span", {
+  }, dirty ? /*#__PURE__*/React.createElement("span", {
     className: "st-dirty"
-  }, React.createElement("i", null), "N\xE3o publicado") : React.createElement("span", null, "P\xE1gina publicada"), React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("i", null), "N\xE3o publicado") : /*#__PURE__*/React.createElement("span", null, "P\xE1gina publicada"), /*#__PURE__*/React.createElement("a", {
     href: s.publicUrl,
     target: "_blank",
     rel: "noopener"
-  }, s.prettyUrl)), React.createElement("button", {
+  }, s.prettyUrl)), /*#__PURE__*/React.createElement("button", {
     className: "st-btn sm pri",
     disabled: !dirty || busy,
     onClick: publish
-  }, busy ? 'Publicando…' : dirty ? 'Publicar' : 'Publicado'), React.createElement("button", {
+  }, busy ? 'Publicando…' : dirty ? 'Publicar' : 'Publicado'), /*#__PURE__*/React.createElement("button", {
     className: "st-btn sm light",
     onClick: () => {
       setPvOpen(false);
@@ -509,21 +563,21 @@ function Editor({
         panel: 'share'
       });
     }
-  }, "Compartilhar")), React.createElement("div", {
+  }, "Compartilhar")), /*#__PURE__*/React.createElement("div", {
     className: "st-phone"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "st-phone-s"
-  }, React.createElement(BioPage, {
+  }, /*#__PURE__*/React.createElement(BioPage, {
     cfg: full,
     preview: true
-  })))), React.createElement("div", {
+  })))), /*#__PURE__*/React.createElement("div", {
     className: "st-mob"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "st-btn pri",
     onClick: () => setPvOpen(true)
-  }, "Ver p\xE1gina", dirty ? ' · publicar' : '')), toast ? React.createElement("div", {
+  }, "Ver p\xE1gina", dirty ? ' · publicar' : '')), toast ? /*#__PURE__*/React.createElement("div", {
     className: "st-toast"
-  }, React.createElement(SI, {
+  }, /*#__PURE__*/React.createElement(SI, {
     n: "check",
     size: 16,
     sw: 3

@@ -60,7 +60,9 @@
         return rows && rows[0] || null;
       },
       async codeCheck(code) { return await run(c.rpc('code_check', { p_code: code })); },
-      async createRestaurant(slug, config, code) { await run(c.rpc('create_my_restaurant', { p_slug: slug, p_config: config, p_code: code || '' })); return { slug, plan: 'pro', config }; },
+      async createRestaurant(slug, config, code) { await run(c.rpc('create_my_restaurant', { p_slug: slug, p_config: config, p_code: code || '' })); return { slug, plan: code ? 'pro' : 'free', config }; },
+      async redeemCode(code) { return await run(c.rpc('redeem_code', { p_code: code })); },
+      async adminSetPlan(slug, plan) { await run(c.rpc('admin_set_plan', { p_slug: slug, p_plan: plan })); },
       async adminCodes() { return await run(c.rpc('admin_list_codes')) || []; },
       async adminNewCode(plan, kurtz, note) { return await run(c.rpc('admin_new_code', { p_plan: plan, p_kurtz: !!kurtz, p_note: note || '' })); },
       async adminDeleteCode(code) { await run(c.rpc('admin_delete_code', { p_code: code })); },
@@ -121,7 +123,9 @@
       async updateEmail(email) { await wait(); email = email.toLowerCase(); const d = db(); if (d.users[email]) throw new Error(traduz('already registered')); d.users[email] = d.users[d.session]; delete d.users[d.session]; d.session = email; save(d); return { needsConfirm: false }; },
       async signOutAll() { const d = db(); d.session = null; save(d); },
       async slugAvailable(s) { await wait(150); return validSlug(s) && !db().restaurants[s]; },
-      async myRestaurant() { const d = db(); const u = d.session && d.users[d.session]; if (!u) return null; if (!Object.values(d.restaurants).some(v => v.owner === u.id)) { const inv = Object.values(d.restaurants).find(v => !v.owner && v.ownerEmail === d.session); if (inv) { inv.owner = u.id; save(d); } } const r = Object.entries(d.restaurants).find(([, v]) => v.owner === u.id); return r ? { slug: r[0], plan: r[1].plan, config: r[1].config } : null; },
+      async myRestaurant() { const d = db(); const u = d.session && d.users[d.session]; if (!u) return null; if (!Object.values(d.restaurants).some(v => v.owner === u.id)) { const inv = Object.values(d.restaurants).find(v => !v.owner && v.ownerEmail === d.session); if (inv) { inv.owner = u.id; save(d); } } const r = Object.entries(d.restaurants).find(([, v]) => v.owner === u.id); return r ? { slug: r[0], plan: r[1].plan, plan_until: r[1].until || null, config: r[1].config } : null; },
+      async redeemCode(code) { await wait(); const d = db(), u = d.session && d.users[d.session]; if (!u) throw new Error('Entre na sua conta.'); const k = String(code || '').trim().toUpperCase(), ck = (d.codes || {})[k]; if (!ck || ck.used) throw new Error(traduz('invalid_code')); const e = Object.entries(d.restaurants).find(([, v]) => v.owner === u.id); if (!e) throw new Error('Crie sua página primeiro.'); const add = { anual: 365, trimestral: 92 }[ck.plan] || 31; const base = Math.max(Date.now(), e[1].until ? Date.parse(e[1].until) : 0); e[1].plan = 'pro'; e[1].until = new Date(base + add * 864e5).toISOString(); ck.used = e[0]; ck.usedAt = new Date().toISOString(); save(d); return e[1].until; },
+      async adminSetPlan(slug, plan) { const d = db(); if (d.restaurants[slug]) { d.restaurants[slug].plan = plan === 'free' ? 'free' : 'pro'; d.restaurants[slug].until = null; save(d); } },
       async codeCheck(code) { await wait(150); const k = (db().codes || {})[String(code || '').trim().toUpperCase()]; return k && !k.used ? k.plan : null; },
       async adminCodes() { const d = db(); return Object.entries(d.codes || {}).map(([code, v]) => ({ code, plan: v.plan, kurtz: v.kurtz, note: v.note, used_slug: v.used || null, used_at: v.usedAt || null, created_at: v.at })).sort((a, b) => b.created_at.localeCompare(a.created_at)); },
       async adminNewCode(plan, kurtz, note) { const d = db(); d.codes = d.codes || {}; const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = 'KL-'; for (let i = 0; i < 8; i++) { c += abc[Math.floor(Math.random() * abc.length)]; if (i === 3) c += '-'; } d.codes[c] = { plan, kurtz: !!kurtz, note, at: new Date().toISOString() }; save(d); return c; },
@@ -129,9 +133,10 @@
       async adminExtend(slug, plan) { const d = db(), r = d.restaurants[slug]; if (!r) return null; const add = { anual: 365, trimestral: 92 }[plan] || 31; const base = Math.max(Date.now(), r.until ? Date.parse(r.until) : 0); r.until = new Date(base + add * 864e5).toISOString(); save(d); return r.until; },
       async createRestaurant(slug, config, code) {
         await wait(); const d = db(); const u = d.users[d.session]; if (!u) throw new Error('Entre na sua conta.');
-        const ck = (d.codes || {})[String(code || '').trim().toUpperCase()]; if (!ck || ck.used) throw new Error(traduz('invalid_code'));
+        const kc = String(code || '').trim().toUpperCase(), ck = kc ? (d.codes || {})[kc] : null; if (kc && (!ck || ck.used)) throw new Error(traduz('invalid_code'));
         if (Object.values(d.restaurants).some(v => v.owner === u.id)) throw new Error(traduz('already_has_restaurant'));
         if (!validSlug(slug) || d.restaurants[slug]) throw new Error(traduz('slug_taken'));
+        if (!ck) { d.restaurants[slug] = { owner: u.id, plan: 'free', until: null, config }; save(d); return { slug, plan: 'free', config }; }
         const add = { anual: 365, trimestral: 92 }[ck.plan] || 31; ck.used = slug; ck.usedAt = new Date().toISOString();
         d.restaurants[slug] = { owner: u.id, plan: 'pro', until: new Date(Date.now() + add * 864e5).toISOString(), config }; save(d); return { slug, plan: 'pro', config };
       },
@@ -140,9 +145,9 @@
       async loadPublic(slug) { const r = db().restaurants[slug]; return r ? { slug, plan: r.plan, config: r.config } : null; },
       async track() { /* analytics.js já guarda localmente */ },
       async isAdmin() { return true; },
-      async adminList() { const d = db(); return Object.entries(d.restaurants).map(([slug, v]) => ({ slug, owner_email: v.ownerEmail || Object.keys(d.users).find(e => d.users[e].id === v.owner) || '', claimed: !!v.owner, name: v.config?.profile?.name || slug, plan_until: v.until || null })); },
+      async adminList() { const d = db(); return Object.entries(d.restaurants).map(([slug, v]) => ({ slug, owner_email: v.ownerEmail || Object.keys(d.users).find(e => d.users[e].id === v.owner) || '', claimed: !!v.owner, name: v.config?.profile?.name || slug, plan: v.plan, plan_until: v.until || null })); },
       async adminCreate(slug, email, config) { await wait(); const d = db(); if (!validSlug(slug) || d.restaurants[slug]) throw new Error(traduz('slug_taken')); d.restaurants[slug] = { owner: null, ownerEmail: (email || '').toLowerCase(), plan: 'pro', config }; save(d); },
-      async adminLoad(slug) { const d = db(), v = d.restaurants[slug]; return v ? { slug, owner_email: v.ownerEmail || '', claimed: !!v.owner, config: v.config } : null; },
+      async adminLoad(slug) { const d = db(), v = d.restaurants[slug]; return v ? { slug, owner_email: v.ownerEmail || '', claimed: !!v.owner, plan: v.plan, plan_until: v.until || null, config: v.config } : null; },
       async adminSave(slug, config) { const d = db(); if (!d.restaurants[slug]) throw new Error('Página não encontrada.'); const { plan, ...clean } = config; d.restaurants[slug].config = clean; save(d); },
       async adminDelete(slug) { const d = db(); delete d.restaurants[slug]; save(d); },
       async adminSetEmail(slug, email) { const d = db(); if (d.restaurants[slug] && !d.restaurants[slug].owner) { d.restaurants[slug].ownerEmail = (email || '').toLowerCase(); save(d); } },

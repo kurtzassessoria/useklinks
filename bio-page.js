@@ -1,3 +1,5 @@
+
+/* KLINKS · página pública (usada no preview do Studio e na página real) */
 const BP_PATHS = {
   delivery: 'M2.5 7h11v8h-11zM13.5 10h4l3 3v2h-7M6 19a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 6 19zM17 19a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 17 19z',
   whatsapp: 'M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19L4 20zM9.2 8.6c-.3 2.9 3.3 6.4 6.2 6.2l.8-1.4-1.9-1-.9.7a4.5 4.5 0 0 1-2.1-2.1l.7-.9-1-1.9-1.8.4z',
@@ -28,7 +30,7 @@ function BpIcon({
   fill = 'none',
   style
 }) {
-  return React.createElement("svg", {
+  return /*#__PURE__*/React.createElement("svg", {
     width: size,
     height: size,
     viewBox: "0 0 24 24",
@@ -39,7 +41,7 @@ function BpIcon({
     strokeLinejoin: "round",
     style: style,
     "aria-hidden": "true"
-  }, React.createElement("path", {
+  }, /*#__PURE__*/React.createElement("path", {
     d: BP_PATHS[n] || BP_PATHS.link
   }));
 }
@@ -96,46 +98,46 @@ function BpLead({
     setBusy(false);
   };
   const h = K.href(b.url);
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "bp-card bp-lead"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "bp-lead-h"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "bp-tile",
     style: {
       background: '#22c55e'
     }
-  }, React.createElement(BpIcon, {
+  }, /*#__PURE__*/React.createElement(BpIcon, {
     n: "ticket",
     size: 24
-  })), React.createElement("div", null, React.createElement("h3", null, b.title), b.desc && !done ? React.createElement("p", null, b.desc) : null)), done ? React.createElement(React.Fragment, null, React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, b.title), b.desc && !done ? /*#__PURE__*/React.createElement("p", null, b.desc) : null)), done ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
     className: "bp-coupon",
     onClick: () => {
       navigator.clipboard?.writeText(b.coupon);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     }
-  }, React.createElement("span", null, copied ? 'Cupom copiado!' : 'Seu cupom · toque para copiar'), React.createElement("code", null, b.coupon)), h ? React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("span", null, copied ? 'Cupom copiado!' : 'Seu cupom · toque para copiar'), /*#__PURE__*/React.createElement("code", null, b.coupon)), h ? /*#__PURE__*/React.createElement("a", {
     className: "bp-cta",
     href: h,
     target: "_blank",
     rel: "noopener",
     onClick: () => track('Cupom por WhatsApp · usar', h, b.id + '-usar')
-  }, "Usar no pedido", React.createElement(BpIcon, {
+  }, "Usar no pedido", /*#__PURE__*/React.createElement(BpIcon, {
     n: "chevron",
     size: 16,
     sw: 2.2
-  })) : null) : React.createElement("form", {
+  })) : null) : /*#__PURE__*/React.createElement("form", {
     onSubmit: go,
     className: "bp-lead-f"
-  }, React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("input", {
     className: "bp-in",
     placeholder: "Seu nome (opcional)",
     value: name,
     onChange: e => setName(e.target.value),
     autoComplete: "given-name",
     maxLength: 60
-  }), React.createElement("input", {
+  }), /*#__PURE__*/React.createElement("input", {
     className: "bp-in",
     placeholder: "WhatsApp com DDD",
     value: phone,
@@ -143,15 +145,15 @@ function BpLead({
     inputMode: "tel",
     autoComplete: "tel",
     required: true
-  }), React.createElement("label", {
+  }), /*#__PURE__*/React.createElement("label", {
     className: "bp-ok"
-  }, React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     checked: ok,
     onChange: e => setOk(e.target.checked)
-  }), React.createElement("span", null, "Autorizo ", cfg.profile?.name || 'o restaurante', " a me enviar ofertas pelo WhatsApp. Posso cancelar quando quiser.")), err ? React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("span", null, "Autorizo ", cfg.profile?.name || 'o restaurante', " a me enviar ofertas pelo WhatsApp. Posso cancelar quando quiser.")), err ? /*#__PURE__*/React.createElement("div", {
     className: "bp-err"
-  }, err) : null, React.createElement("button", {
+  }, err) : null, /*#__PURE__*/React.createElement("button", {
     className: "bp-cta",
     disabled: busy,
     style: {
@@ -162,10 +164,13 @@ function BpLead({
   }, busy ? 'Enviando…' : b.cta || 'Quero meu cupom')));
 }
 function BioPage({
-  cfg,
+  cfg: cfg0,
   preview
 }) {
   const K = window.KStudio;
+  const pro = cfg0.plan !== 'free';
+  const cfg = !pro && !preview ? K.freeView(cfg0) : cfg0;
+  const lockedIds = !pro && preview ? new Set(K.hiddenOnFree(cfg0)) : new Set();
   const t = K.resolveTheme(cfg);
   const r = {
     square: 6,
@@ -200,7 +205,7 @@ function BioPage({
     children,
     className,
     style
-  }) => React.createElement("a", {
+  }) => /*#__PURE__*/React.createElement("a", {
     className: className,
     style: style,
     href: h || undefined,
@@ -216,29 +221,29 @@ function BioPage({
     if (b.type === 'link') {
       const pr = K.presetFor(b.icon),
         h = K.linkHref(b, cfg);
-      const tile = b.icon === 'logo' && p.logo ? React.createElement("span", {
+      const tile = b.icon === 'logo' && p.logo ? /*#__PURE__*/React.createElement("span", {
         className: "bp-tile",
         style: {
           background: `center/cover no-repeat url("${p.logo}")`
         }
-      }) : React.createElement("span", {
+      }) : /*#__PURE__*/React.createElement("span", {
         className: "bp-tile",
         style: {
           background: b.highlight ? undefined : pr.color
         }
-      }, React.createElement(BpIcon, {
+      }, /*#__PURE__*/React.createElement(BpIcon, {
         n: b.icon === 'logo' ? 'link' : b.icon,
         size: 24
       }));
-      return React.createElement(A, {
+      return /*#__PURE__*/React.createElement(A, {
         key: b.id,
         id: b.id,
         h: h,
         label: b.label,
         className: 'bp-link' + (b.highlight ? ' hl' : '')
-      }, tile, React.createElement("span", {
+      }, tile, /*#__PURE__*/React.createElement("span", {
         className: "bp-ltxt"
-      }, React.createElement("b", null, b.label || 'Sem título'), b.sub ? React.createElement("span", null, b.sub) : null), React.createElement(BpIcon, {
+      }, /*#__PURE__*/React.createElement("b", null, b.label || 'Sem título'), b.sub ? /*#__PURE__*/React.createElement("span", null, b.sub) : null), /*#__PURE__*/React.createElement(BpIcon, {
         n: "chevron",
         size: 18,
         style: {
@@ -249,22 +254,22 @@ function BioPage({
     if (b.type === 'offer') {
       const st = K.offerState(b),
         h = K.href(b.url);
-      return React.createElement("div", {
+      return /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card"
-      }, React.createElement("div", {
+      }, /*#__PURE__*/React.createElement("div", {
         className: 'bp-offer-img' + (b.image ? '' : ' empty'),
         style: b.image ? {
           backgroundImage: `url(${b.image})`,
           backgroundPosition: `50% ${b.imageY ?? 50}%`
         } : null
-      }, b.eyebrow ? React.createElement("span", {
+      }, b.eyebrow ? /*#__PURE__*/React.createElement("span", {
         className: "bp-ribbon"
-      }, b.eyebrow) : null), React.createElement("div", {
+      }, b.eyebrow) : null), /*#__PURE__*/React.createElement("div", {
         className: "bp-offer-b"
-      }, React.createElement("h3", null, b.title), b.desc ? React.createElement("p", null, b.desc) : null, b.priceFrom || b.priceTo ? React.createElement("div", {
+      }, /*#__PURE__*/React.createElement("h3", null, b.title), b.desc ? /*#__PURE__*/React.createElement("p", null, b.desc) : null, b.priceFrom || b.priceTo ? /*#__PURE__*/React.createElement("div", {
         className: "bp-price"
-      }, b.priceFrom ? React.createElement("s", null, "R$ ", b.priceFrom) : null, b.priceTo ? React.createElement("b", null, "R$ ", b.priceTo) : null) : null, b.coupon ? React.createElement("button", {
+      }, b.priceFrom ? /*#__PURE__*/React.createElement("s", null, "R$ ", b.priceFrom) : null, b.priceTo ? /*#__PURE__*/React.createElement("b", null, "R$ ", b.priceTo) : null) : null, b.coupon ? /*#__PURE__*/React.createElement("button", {
         className: "bp-coupon",
         onClick: () => {
           navigator.clipboard?.writeText(b.coupon);
@@ -272,41 +277,41 @@ function BioPage({
           setTimeout(() => setCopied(''), 1600);
           track('Cupom · ' + b.coupon, null, b.id + '-cupom');
         }
-      }, React.createElement("span", null, copied === b.id ? 'Cupom copiado!' : 'Toque para copiar o cupom'), React.createElement("code", null, b.coupon)) : null, h ? React.createElement(A, {
+      }, /*#__PURE__*/React.createElement("span", null, copied === b.id ? 'Cupom copiado!' : 'Toque para copiar o cupom'), /*#__PURE__*/React.createElement("code", null, b.coupon)) : null, h ? /*#__PURE__*/React.createElement(A, {
         h: h,
         id: b.id,
         label: 'Oferta · ' + b.title,
         className: "bp-cta"
-      }, b.cta || 'Aproveitar', React.createElement(BpIcon, {
+      }, b.cta || 'Aproveitar', /*#__PURE__*/React.createElement(BpIcon, {
         n: "chevron",
         size: 16,
         sw: 2.2
-      })) : null, st.label ? React.createElement("div", {
+      })) : null, st.label ? /*#__PURE__*/React.createElement("div", {
         className: "bp-ends"
-      }, React.createElement(BpIcon, {
+      }, /*#__PURE__*/React.createElement(BpIcon, {
         n: "clock",
         size: 14,
         sw: 2
       }), st.label) : null));
     }
     if (b.type === 'map') {
-      if (!b.address) return preview ? React.createElement("div", {
+      if (!b.address) return preview ? /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-empty"
       }, "Mapa: adicione o endere\xE7o") : null;
-      return React.createElement("div", {
+      return /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-map"
-      }, React.createElement("iframe", {
+      }, /*#__PURE__*/React.createElement("iframe", {
         title: "Mapa",
         loading: "lazy",
         src: K.mapsEmbed(b.address),
         style: preview ? {
           pointerEvents: 'none'
         } : null
-      }), React.createElement("div", {
+      }), /*#__PURE__*/React.createElement("div", {
         className: "bp-map-f"
-      }, React.createElement("div", null, b.address), React.createElement(A, {
+      }, /*#__PURE__*/React.createElement("div", null, b.address), /*#__PURE__*/React.createElement(A, {
         h: K.mapsLink(b.address),
         id: b.id,
         label: b.label || 'Como chegar'
@@ -314,56 +319,56 @@ function BioPage({
     }
     if (b.type === 'hours') {
       const d = new Date().getDay();
-      return React.createElement("div", {
+      return /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-hours"
-      }, React.createElement("div", {
+      }, /*#__PURE__*/React.createElement("div", {
         className: "bp-hours-h"
-      }, React.createElement("span", {
+      }, /*#__PURE__*/React.createElement("span", {
         className: 'bp-dot',
         style: {
           background: status?.open ? '#22c55e' : '#9ca3af'
         }
-      }), status?.label), b.week.map((w, i) => React.createElement("div", {
+      }), status?.label), b.week.map((w, i) => /*#__PURE__*/React.createElement("div", {
         key: i,
         className: 'bp-hours-r' + (i === d ? ' today' : '')
-      }, React.createElement("span", null, K.WEEK[i]), React.createElement("span", null, w.on ? `${K.fmtH(w.open)} – ${K.fmtH(w.close)}` : 'Fechado'))));
+      }, /*#__PURE__*/React.createElement("span", null, K.WEEK[i]), /*#__PURE__*/React.createElement("span", null, w.on ? `${K.fmtH(w.open)} – ${K.fmtH(w.close)}` : 'Fechado'))));
     }
     if (b.type === 'menu') {
       const items = (b.items || []).filter(it => it.name);
-      if (!items.length) return preview ? React.createElement("div", {
+      if (!items.length) return preview ? /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-empty"
       }, "Mais pedidos: adicione produtos") : null;
-      return React.createElement("div", {
+      return /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-menu"
-      }, b.title ? React.createElement("div", {
+      }, b.title ? /*#__PURE__*/React.createElement("div", {
         className: "bp-menu-h"
       }, b.title) : null, items.map(it => {
         const h = K.href(it.url || b.url);
-        return React.createElement(A, {
+        return /*#__PURE__*/React.createElement(A, {
           key: it.id,
           id: b.id + '-' + it.id,
           h: h,
           label: 'Mais pedidos · ' + it.name,
           className: "bp-mi"
-        }, React.createElement("span", {
+        }, /*#__PURE__*/React.createElement("span", {
           className: 'bp-mi-img' + (it.image ? '' : ' empty'),
           style: it.image ? {
             backgroundImage: `url(${it.image})`
           } : null
-        }, it.image ? null : React.createElement(BpIcon, {
+        }, it.image ? null : /*#__PURE__*/React.createElement(BpIcon, {
           n: "menu",
           size: 20
-        })), React.createElement("span", {
+        })), /*#__PURE__*/React.createElement("span", {
           className: "bp-mi-t"
-        }, React.createElement("b", null, it.name), it.desc ? React.createElement("span", null, it.desc) : null), it.price ? React.createElement("span", {
+        }, /*#__PURE__*/React.createElement("b", null, it.name), it.desc ? /*#__PURE__*/React.createElement("span", null, it.desc) : null), it.price ? /*#__PURE__*/React.createElement("span", {
           className: "bp-mi-p"
         }, "R$ ", it.price) : null);
       }));
     }
-    if (b.type === 'lead') return React.createElement(BpLead, {
+    if (b.type === 'lead') return /*#__PURE__*/React.createElement(BpLead, {
       key: b.id,
       b: b,
       cfg: cfg,
@@ -373,27 +378,27 @@ function BioPage({
     if (b.type === 'review' && (b.rating || (b.quotes || []).some(x => x.text))) {
       const h = K.href(b.url),
         qs = (b.quotes || []).filter(x => x.text).slice(0, 3);
-      return React.createElement("div", {
+      return /*#__PURE__*/React.createElement("div", {
         key: b.id,
         className: "bp-card bp-rev"
-      }, b.rating ? React.createElement("div", {
+      }, b.rating ? /*#__PURE__*/React.createElement("div", {
         className: "bp-rev-h"
-      }, React.createElement("b", null, b.rating), React.createElement("div", null, React.createElement("span", {
+      }, /*#__PURE__*/React.createElement("b", null, b.rating), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
         className: "bp-stars"
-      }, [0, 1, 2, 3, 4].map(i => React.createElement(BpIcon, {
+      }, [0, 1, 2, 3, 4].map(i => /*#__PURE__*/React.createElement(BpIcon, {
         key: i,
         n: "star",
         size: 16,
         fill: "currentColor",
         sw: 0
-      }))), React.createElement("span", null, b.count ? b.count + ' avaliações no Google' : 'no Google'))) : null, qs.map((x, i) => React.createElement("blockquote", {
+      }))), /*#__PURE__*/React.createElement("span", null, b.count ? b.count + ' avaliações no Google' : 'no Google'))) : null, qs.map((x, i) => /*#__PURE__*/React.createElement("blockquote", {
         key: i
-      }, "\u201C", x.text, "\u201D", x.who ? React.createElement("cite", null, x.who) : null)), h ? React.createElement(A, {
+      }, "\u201C", x.text, "\u201D", x.who ? /*#__PURE__*/React.createElement("cite", null, x.who) : null)), h ? /*#__PURE__*/React.createElement(A, {
         h: h,
         id: b.id,
         label: b.label,
         className: "bp-cta"
-      }, b.label || 'Avalie a gente', React.createElement(BpIcon, {
+      }, b.label || 'Avalie a gente', /*#__PURE__*/React.createElement(BpIcon, {
         n: "star",
         size: 16,
         fill: "currentColor",
@@ -402,34 +407,34 @@ function BioPage({
     }
     if (b.type === 'review') {
       const h = K.href(b.url);
-      return React.createElement(A, {
+      return /*#__PURE__*/React.createElement(A, {
         key: b.id,
         id: b.id,
         h: h,
         label: b.label,
         className: "bp-link"
-      }, React.createElement("span", {
+      }, /*#__PURE__*/React.createElement("span", {
         className: "bp-tile",
         style: {
           background: '#fff',
           color: '#f5b301'
         }
-      }, React.createElement(BpIcon, {
+      }, /*#__PURE__*/React.createElement(BpIcon, {
         n: "star",
         size: 26,
         fill: "currentColor",
         sw: 1
-      })), React.createElement("span", {
+      })), /*#__PURE__*/React.createElement("span", {
         className: "bp-ltxt"
-      }, React.createElement("b", null, b.label), React.createElement("span", {
+      }, /*#__PURE__*/React.createElement("b", null, b.label), /*#__PURE__*/React.createElement("span", {
         className: "bp-stars"
-      }, [0, 1, 2, 3, 4].map(i => React.createElement(BpIcon, {
+      }, [0, 1, 2, 3, 4].map(i => /*#__PURE__*/React.createElement(BpIcon, {
         key: i,
         n: "star",
         size: 14,
         fill: "currentColor",
         sw: 0
-      })))), React.createElement(BpIcon, {
+      })))), /*#__PURE__*/React.createElement(BpIcon, {
         n: "chevron",
         size: 18,
         style: {
@@ -437,56 +442,60 @@ function BioPage({
         }
       }));
     }
-    if (b.type === 'text') return React.createElement("div", {
+    if (b.type === 'text') return /*#__PURE__*/React.createElement("div", {
       key: b.id,
       className: "bp-card bp-text"
-    }, b.title ? React.createElement("h4", null, b.title) : null, React.createElement("p", null, b.text));
+    }, b.title ? /*#__PURE__*/React.createElement("h4", null, b.title) : null, /*#__PURE__*/React.createElement("p", null, b.text));
     return null;
   };
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: `bp bp-st-${cfg.buttonStyle || 'fill'} bp-shape-${cfg.buttonShape || 'soft'}`,
     style: vars
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "bp-inner"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: 'bp-cover' + (p.cover ? '' : ' empty'),
     style: p.cover ? {
       backgroundImage: `url(${p.cover})`,
       backgroundPosition: `50% ${p.coverY ?? 50}%`
     } : null
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "bp-logo",
     style: p.logo ? {
       backgroundImage: `url(${p.logo})`
     } : null
-  }, p.logo ? null : p.logoLetter || (p.name || 'K')[0]), React.createElement("h1", {
+  }, p.logo ? null : p.logoLetter || (p.name || 'K')[0]), /*#__PURE__*/React.createElement("h1", {
     className: "bp-name"
-  }, p.name || 'Seu restaurante'), p.tagline ? React.createElement("p", {
+  }, p.name || 'Seu restaurante'), p.tagline ? /*#__PURE__*/React.createElement("p", {
     className: "bp-tag"
-  }, p.tagline) : null, status ? React.createElement("div", {
+  }, p.tagline) : null, status ? /*#__PURE__*/React.createElement("div", {
     className: 'bp-status' + (status.open ? ' open' : '')
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "bp-dot"
-  }), status.open ? 'Aberto agora' : status.label) : null, K.socialLinks(cfg.social).length ? React.createElement("div", {
+  }), status.open ? 'Aberto agora' : status.label) : null, K.socialLinks(cfg.social).length ? /*#__PURE__*/React.createElement("div", {
     className: "bp-social"
-  }, K.socialLinks(cfg.social).map(([n, h]) => React.createElement(A, {
+  }, K.socialLinks(cfg.social).map(([n, h]) => /*#__PURE__*/React.createElement(A, {
     key: n,
     id: 'social-' + n,
     h: h,
     label: 'Social · ' + n
-  }, React.createElement(BpIcon, {
+  }, /*#__PURE__*/React.createElement(BpIcon, {
     n: n,
     size: 22
-  })))) : null, React.createElement("div", {
+  })))) : null, /*#__PURE__*/React.createElement("div", {
     className: "bp-blocks"
-  }, blocks.length ? blocks.map(render) : React.createElement("div", {
+  }, blocks.length ? blocks.map(b => lockedIds.has(b.id) ? /*#__PURE__*/React.createElement("div", {
+    key: b.id,
+    className: "bp-prolock",
+    "data-l": "PRO \xB7 n\xE3o aparece na p\xE1gina publicada"
+  }, render(b)) : render(b)) : /*#__PURE__*/React.createElement("div", {
     className: "bp-empty"
-  }, "Nenhum bloco vis\xEDvel ainda.")), cfg.watermark !== false ? React.createElement("a", {
+  }, "Nenhum bloco vis\xEDvel ainda.")), !pro || cfg.watermark !== false ? /*#__PURE__*/React.createElement("a", {
     className: "bp-mark",
-    href: "https://useklinks.com",
+    href: "https://useklinks.com/?utm_source=pagina&utm_medium=selo",
     target: "_blank",
     rel: "noopener"
-  }, "Feito com ", React.createElement("b", null, "KLINKS")) : null));
+  }, "Feito com ", /*#__PURE__*/React.createElement("b", null, "KLINKS"), !pro ? ' · crie a sua grátis' : '') : null));
 }
 Object.assign(window, {
   BioPage,

@@ -74,14 +74,14 @@ function newBlock(type, preset) {
 const DEFAULT = {
   v:3, slug:'pinerolo', plan:'pro', watermark:true,
   profile:{name:'Pinerolo Pizzaria',tagline:'Massa de longa fermentação · Delivery e salão em Penha-SC',logo:'',logoLetter:'P',cover:'',coverY:50},
-  social:{instagram:'pinerolo',facebook:'',tiktok:'',whatsapp:'5547992000820'},
+  social:{instagram:'pinerolo',facebook:'',tiktok:'',whatsapp:'5547912345678'},
   theme:'brasa', custom:{bg:'#17110f',ink:'#fff4ea',btn:'#261b17',btnInk:'#fff4ea',accent:'#ff5a1f'},
   font:'Manrope', buttonShape:'soft', buttonStyle:'fill',
   seo:{title:'',description:''}, pixel:'',
   blocks:[
     {id:'b1',type:'link',on:true,icon:'delivery',label:'Pedir pelo delivery',sub:'Entrega em ~35 min · pague no app',url:'https://app.cardapioweb.com/pinerolopizzaria',phone:'',msg:'',highlight:true},
     {id:'b2',type:'offer',on:true,image:'',imageY:50,eyebrow:'Pizza do mês',title:'Cheese Potato',desc:'Pizza grande, 12 fatias, 35 cm. Massa de longa fermentação.',priceFrom:'89,90',priceTo:'69,90',coupon:'',ends:endOfMonth(),cta:'Quero essa',url:'https://app.cardapioweb.com/pinerolopizzaria'},
-    {id:'b3',type:'link',on:true,icon:'whatsapp',label:'Chamar no WhatsApp',sub:'Atendimento das 18h30 às 23h',url:'',phone:'5547992000820',msg:'Olá! Gostaria de fazer um pedido.',highlight:false},
+    {id:'b3',type:'link',on:true,icon:'whatsapp',label:'Chamar no WhatsApp',sub:'Atendimento das 18h30 às 23h',url:'',phone:'5547912345678',msg:'Olá! Gostaria de fazer um pedido.',highlight:false},
     {id:'b4',type:'hours',on:true,week:defaultWeek('18:30','23:10')},
     {id:'b5',type:'map',on:true,address:'',label:'Como chegar'},
     {id:'b6',type:'review',on:true,label:'Nos avalie no Google',sub:'Leva 10 segundos e ajuda muito',url:''},
@@ -271,11 +271,12 @@ const SEGMENTS = [
   {id:'bar',name:'Bar / pub',theme:'mostarda',font:'Oswald',offer:{eyebrow:'Happy hour',title:'Chopp em dobro',desc:'De terça a sexta, das 17h às 20h.',cta:'Reservar mesa'}},
   {id:'cafe',name:'Padaria / café',theme:'coco',font:'Alegreya',offer:{eyebrow:'Manhã',title:'Café + pão de queijo',desc:'Todo dia até as 11h.',priceTo:'12,90',cta:'Pedir agora'}},
 ];
-function buildConfig({name, slug, segment, whatsapp}) {
-  const seg = SEGMENTS.find(s => s.id === segment) || SEGMENTS[0];
+function buildConfig({name, slug, segment, whatsapp, pro = true}) {
+  const seg = {...(SEGMENTS.find(s => s.id === segment) || SEGMENTS[0])};
+  if (!pro) { if (!FREE.themes.includes(seg.theme)) seg.theme = FREE.themes[0]; if (!FREE.fonts.includes(seg.font)) seg.font = 'Manrope'; }
   const wa = String(whatsapp||'').replace(/\D/g,'');
   const cfg = JSON.parse(JSON.stringify(DEFAULT));
-  Object.assign(cfg, {slug, plan:'pro', theme:seg.theme, lastTheme:seg.theme, font:seg.font, segment:seg.id});
+  Object.assign(cfg, {slug, theme:seg.theme, lastTheme:seg.theme, font:seg.font, segment:seg.id});
   const t = THEMES.find(x => x.id === seg.theme); cfg.custom = {bg:t.bg,ink:t.ink,btn:t.btn.startsWith('#')?t.btn:t.bg,btnInk:t.btnInk,accent:t.accent};
   cfg.profile = {name, tagline:'', logo:'', logoLetter:(name||'K').trim()[0].toUpperCase(), cover:'', coverY:50};
   cfg.social = {instagram:'', facebook:'', tiktok:'', whatsapp: wa ? (wa.length <= 11 ? '55' + wa : wa) : ''};
@@ -302,11 +303,53 @@ function reportText(s, cfg, days, leadsN) {
   L.push('', 'Painel completo: useklinks.com/entrar');
   return L.join('\n');
 }
-// Venda única: todos os clientes têm tudo liberado.
-const ALL = {offers:99, days:[7,30,90]};
-const PLAN_LIMITS = {free:ALL, pro:ALL};
+// ── Planos: Grátis × Pro (R$ 19,90/mês) ──
+const PRICES = {
+  mensal:{name:'Mensal',total:'19,90',per:'/mês',eq:'',save:'',sub:'Cancele quando quiser'},
+  trimestral:{name:'Trimestral',total:'39,90',per:'/3 meses',eq:'R$ 13,30/mês',save:'Economize R$ 19,80 (33%)',sub:'3 meses pelo preço de 2'},
+  anual:{name:'Anual',total:'115,40',per:'/ano',eq:'R$ 9,62/mês',save:'Economize R$ 123,40 (52%)',sub:'12 meses pelo preço de ~6'},
+};
+const SETUP_PRICE = '9,90';
+const FREE = {links:6, offers:1, themes:['brasa','tomate','sal'], fonts:['Manrope','Poppins','Playfair','Anton'], days:[7], proBlocks:['lead','menu']};
+const PLAN_LIMITS = {
+  free:{offers:FREE.offers, links:FREE.links, days:FREE.days},
+  pro:{offers:99, links:999, days:[7,30,90]},
+};
+// O que o Pro libera (usado no painel Plano e na landing)
+const PRO_FEATURES = [
+  {id:'lead',icon:'ticket',title:'Cupom por WhatsApp + lista de contatos',desc:'O cliente troca o número por um cupom e você monta sua base para mandar promoção quando quiser. Baixe a planilha.'},
+  {id:'offers',icon:'tag',title:'Ofertas ilimitadas e programadas',desc:'“Terça do hambúrguer” aparece só na terça e some sozinha. No Grátis: 1 oferta por vez.'},
+  {id:'menu',icon:'menu',title:'Mais pedidos com foto e preço',desc:'Seus campeões de venda na frente do cliente, cada um com link direto para o pedido.'},
+  {id:'data',icon:'data',title:'Dados completos',desc:'30 e 90 dias, botões mais clicados, origem (Instagram, WhatsApp, QR), horário de pico e relatório pronto para o WhatsApp.'},
+  {id:'review',icon:'star',title:'Nota e depoimentos do Google',desc:'Prova social ao lado do botão de pedido. No Grátis: só o botão “Avalie a gente”.'},
+  {id:'brand',icon:'style',title:'Sua marca de verdade',desc:'Todos os 9 temas, cores da sua marca, 15 fontes e estilos de botão. Sem o selo “Feito com KLINKS”.'},
+  {id:'ads',icon:'share',title:'Pixel da Meta e botões ilimitados',desc:'Crie públicos de quem visitou a página. No Grátis: até 6 botões.'},
+];
+function effPlan(r) {
+  if (!r || r.plan == null) return 'pro';
+  if (r.plan !== 'pro') return 'free';
+  if (r.plan_until && Date.parse(r.plan_until) < Date.now()) return 'free';
+  return 'pro';
+}
+// Como a página pública aparece no plano Grátis (nada é apagado: ao assinar, tudo volta).
+function freeView(cfg) {
+  const c = {...cfg, watermark:true, pixel:''};
+  if (!FREE.themes.includes(c.theme)) { const t = THEMES.find(x => x.id === FREE.themes[0]); c.theme = t.id; }
+  if (!FREE.fonts.includes(c.font)) c.font = 'Manrope';
+  c.buttonStyle = 'fill';
+  let nl = 0, no = 0;
+  c.blocks = (cfg.blocks || []).map(b => b.type === 'offer' ? {...b, days:[]} : b.type === 'review' ? {...b, rating:'', count:'', quotes:[]} : b).filter(b => {
+    if (FREE.proBlocks.includes(b.type)) return false;
+    if (b.type === 'link' && b.on && ++nl > FREE.links) return false;
+    if (b.type === 'offer' && b.on && offerState(b).active && ++no > FREE.offers) return false;
+    return true;
+  });
+  return c;
+}
+const hiddenOnFree = (cfg) => { const keep = new Set(freeView(cfg).blocks.map(b => b.id)); return cfg.blocks.filter(b => b.on && !keep.has(b.id)).map(b => b.id); };
 
 window.KStudio = {THEMES,FONTS,FONTS_URL,LINK_PRESETS,BLOCK_TYPES,OFFER_TEMPLATES,WEEK,WEEK_S,DEFAULT,
   uid,newBlock,migrateLegacy,href,waLink,mapsLink,mapsEmbed,linkHref,socialLinks,resolveTheme,fontCss,presetFor,
-  statusNow,fmtH,offerState,daysLabel,reportText,steps,fetchStats,demoStats,SEGMENTS,buildConfig,PLAN_LIMITS};
+  statusNow,fmtH,offerState,daysLabel,reportText,steps,fetchStats,demoStats,SEGMENTS,buildConfig,PLAN_LIMITS,
+  PRICES,SETUP_PRICE,FREE,PRO_FEATURES,effPlan,freeView,hiddenOnFree};
 })();

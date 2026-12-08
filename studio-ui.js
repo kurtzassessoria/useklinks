@@ -1,5 +1,7 @@
+
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-const SI = p => React.createElement(BpIcon, p);
+/* KLINKS Studio · primitivas de UI */
+const SI = p => /*#__PURE__*/React.createElement(BpIcon, p);
 function SRow({
   icon,
   color,
@@ -11,39 +13,39 @@ function SRow({
   children,
   ...rest
 }) {
-  return React.createElement("div", _extends({
+  return /*#__PURE__*/React.createElement("div", _extends({
     className: 'st-row ' + (cls || ''),
     onClick: onClick,
     role: "button",
     tabIndex: 0
-  }, rest), children, icon ? React.createElement("span", {
+  }, rest), children, icon ? /*#__PURE__*/React.createElement("span", {
     className: "st-ic",
     style: {
       background: color || '#3a3a40'
     }
-  }, React.createElement(SI, {
+  }, /*#__PURE__*/React.createElement(SI, {
     n: icon,
     size: 18,
     sw: 2
-  })) : null, React.createElement("span", {
+  })) : null, /*#__PURE__*/React.createElement("span", {
     className: "st-rt"
-  }, React.createElement("b", null, title), sub ? React.createElement("span", null, sub) : null), right);
+  }, /*#__PURE__*/React.createElement("b", null, title), sub ? /*#__PURE__*/React.createElement("span", null, sub) : null), right);
 }
 function SField({
   label,
   hint,
   children
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "st-f"
-  }, label ? React.createElement("label", null, label) : null, children, hint ? React.createElement("small", null, hint) : null);
+  }, label ? /*#__PURE__*/React.createElement("label", null, label) : null, children, hint ? /*#__PURE__*/React.createElement("small", null, hint) : null);
 }
 function SInput({
   value,
   onChange,
   ...p
 }) {
-  return React.createElement("input", _extends({
+  return /*#__PURE__*/React.createElement("input", _extends({
     className: "st-in",
     value: value ?? '',
     onChange: e => onChange(e.target.value)
@@ -54,7 +56,7 @@ function SText({
   onChange,
   ...p
 }) {
-  return React.createElement("textarea", _extends({
+  return /*#__PURE__*/React.createElement("textarea", _extends({
     className: "st-ta",
     value: value ?? '',
     onChange: e => onChange(e.target.value)
@@ -65,7 +67,7 @@ function SToggle({
   onChange,
   disabled
 }) {
-  return React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", {
     className: 'st-tg' + (on ? ' on' : ''),
     disabled: disabled,
     onClick: e => {
@@ -80,9 +82,9 @@ function SSeg({
   value,
   onChange
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "st-seg"
-  }, options.map(([v, l]) => React.createElement("button", {
+  }, options.map(([v, l]) => /*#__PURE__*/React.createElement("button", {
     key: v,
     className: value === v ? 'on' : '',
     onClick: () => onChange(v)
@@ -92,15 +94,17 @@ function SBack({
   onClick,
   label = 'Voltar'
 }) {
-  return React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", {
     className: "st-back",
     onClick: onClick
-  }, React.createElement(SI, {
+  }, /*#__PURE__*/React.createElement(SI, {
     n: "chevron",
     size: 16,
     sw: 2.2
   }), label);
 }
+
+// Reduz a imagem no navegador antes de subir (fotos de celular têm 4–8 MB).
 async function shrinkImage(file, max = 1400) {
   if (!/^image\//.test(file.type)) throw new Error('Esse arquivo não é uma imagem.');
   if (/heic|heif/i.test(file.type)) throw new Error('Foto em HEIC (iPhone). Tire um print da foto ou mude a câmera para “Mais compatível”.');
@@ -151,30 +155,30 @@ function SImage({
     }
     setBusy(false);
   };
-  return React.createElement("div", null, React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "st-img"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: 'st-img-p ' + (shape || '') + (value ? ' has' : ''),
     style: value ? {
       backgroundImage: `url(${value})`
     } : null
-  }, value ? null : React.createElement(SI, {
+  }, value ? null : /*#__PURE__*/React.createElement(SI, {
     n: "image",
     size: 22
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 8,
       flexWrap: 'wrap'
     }
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "st-btn sm",
     onClick: () => ref.current.click(),
     disabled: busy
-  }, busy ? 'Enviando…' : value ? 'Trocar' : label), value ? React.createElement("button", {
+  }, busy ? 'Enviando…' : value ? 'Trocar' : label), value ? /*#__PURE__*/React.createElement("button", {
     className: "st-btn sm danger",
     onClick: () => onChange('')
-  }, "Remover") : null), React.createElement("input", {
+  }, "Remover") : null), /*#__PURE__*/React.createElement("input", {
     ref: ref,
     type: "file",
     accept: "image/*",
@@ -183,7 +187,7 @@ function SImage({
       pick(e.target.files[0]);
       e.target.value = '';
     }
-  })), err ? React.createElement("div", {
+  })), err ? /*#__PURE__*/React.createElement("div", {
     className: "st-err",
     style: {
       marginTop: 10
@@ -196,7 +200,7 @@ function SRange({
   min = 0,
   max = 100
 }) {
-  return React.createElement("input", {
+  return /*#__PURE__*/React.createElement("input", {
     type: "range",
     min: min,
     max: max,

@@ -33,8 +33,11 @@ window.KLINKS_PUBLIC_BASE       = 'https://useklinks.com';
 window.KLINKS_UPGRADE_URL       = '';
 /* WhatsApp comercial da Kurtz (só números, com 55). Usado se não houver checkout. */
 window.KLINKS_SALES_WHATSAPP    = '5547984401012';
-/* Links de checkout da Cakto, um por plano (página /planos).
-   Sem link, o botão abre o WhatsApp comercial com o plano escolhido. */
+/* Links de checkout do KLINKS Pro na Cakto (R$ 19,90 mensal · R$ 39,90 trimestral · R$ 115,40 anual).
+   ⚠️ Crie os 3 produtos NOVOS na Cakto com esses valores e cole os links abaixo.
+   Opcional: a versão com montagem Kurtz (+ R$ 9,90) em mensal_kurtz / trimestral_kurtz / anual_kurtz.
+   Enquanto um link estiver vazio, o botão abre o WhatsApp comercial com o plano escolhido
+   (assim ninguém paga o preço antigo por engano). */
 window.KLINKS_CHECKOUT = {
   mensal:     'https://pay.cakto.com.br/3a43eoe_945442',
   trimestral: 'https://pay.cakto.com.br/jkf3ec3',
